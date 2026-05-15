@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaulParks PC — Gaming Builds</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cyan: #00e5ff;
+      --cyan-dim: #00b8cc;
+      --orange: #ff6b35;
+      --bg: #07080f;
+      --surface: #0f101a;
+      --elevated: #161726;
+      --border: rgba(0,229,255,0.12);
+      --text: #e8eaf0;
+      --muted: #6b7280;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise grain texture ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Typography ── */
+    .font-display { font-family: 'Orbitron', monospace; }
+
+    h1, h2, h3 { font-family: 'Orbitron', monospace; line-height: 1.1; }
+
+    /* ── Glow helpers ── */
+    .glow-cyan { box-shadow: 0 0 24px rgba(0,229,255,0.25), 0 0 2px rgba(0,229,255,0.5); }
+    .glow-orange { box-shadow: 0 0 24px rgba(255,107,53,0.3), 0 0 2px rgba(255,107,53,0.5); }
+    .text-cyan { color: var(--cyan); }
+    .text-orange { color: var(--orange); }
+
+    /* ── Radial bg gradients ── */
+    .hero-glow {
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(0,229,255,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(255,107,53,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,229,255,0.04) 0%, transparent 50%);
+    }
+
+    /* ── Navbar ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(7,8,15,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+
+    .nav-cta {
+      background: var(--cyan);
+      color: var(--bg);
+      padding: 0.5rem 1.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-family: 'Orbitron', monospace;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .nav-cta:hover {
+      background: #33ecff;
+      box-shadow: 0 0 20px rgba(0,229,255,0.4);
+      transform: translateY(-1px);
+    }
+    .nav-cta:active { transform: translateY(0); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.2);
+      border-radius: 999px;
+      padding: 0.35rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,229,255,0.4); }
+      50% { opacity: 0.7; box-shadow: 0 0 0 6px rgba(0,229,255,0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .accent { color: var(--cyan); }
+
+    .hero p {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--cyan);
+      color: var(--bg);
+      padding: 0.875rem 2rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-family: 'Orbitron', monospace;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 24px rgba(0,229,255,0.2), 0 1px 2px rgba(0,229,255,0.3);
+    }
+    .btn-primary:hover {
+      background: #33ecff;
+      box-shadow: 0 8px 32px rgba(0,229,255,0.4);
+      transform: translateY(-2px);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--text);
+      padding: 0.875rem 2rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.15);
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover {
+      border-color: rgba(0,229,255,0.4);
+      color: var(--cyan);
+      background: rgba(0,229,255,0.05);
+      transform: translateY(-2px);
+    }
+    .btn-outline:active { transform: translateY(0); }
+
+    /* ── Hero image ── */
+    .hero-image-wrap {
+      position: relative;
+    }
+    .hero-image-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      background: radial-gradient(ellipse at center, rgba(0,229,255,0.12) 0%, transparent 70%);
+      border-radius: 16px;
+      z-index: 0;
+    }
+    .hero-image-wrap img {
+      width: 100%;
+      border-radius: 12px;
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(0,229,255,0.15);
+      box-shadow:
+        0 0 0 1px rgba(0,229,255,0.05),
+        0 20px 60px rgba(0,0,0,0.6),
+        0 0 80px rgba(0,229,255,0.08);
+      display: block;
+    }
+    .hero-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(7,8,15,0.4) 100%);
+      border-radius: 12px;
+      z-index: 2;
+    }
+
+    /* ── Stats strip ── */
+    .stats-strip {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-number {
+      font-family: 'Orbitron', monospace;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--cyan);
+      letter-spacing: -0.02em;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+
+    /* ── Sections ── */
+    section { position: relative; z-index: 1; }
+
+    .section-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #f1f5f9;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-sub {
+      color: #64748b;
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    /* ── Featured Builds ── */
+    .builds-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .build-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      text-decoration: none;
+      display: block;
+    }
+    .build-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,229,255,0.35);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(0,229,255,0.1);
+    }
+    .build-card:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+    .build-card:active { transform: translateY(-2px); }
+
+    .build-card.featured {
+      grid-column: span 2;
+    }
+
+    .build-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .build-card.featured .build-img-wrap { height: 380px; }
+    .build-img-wrap { height: 240px; }
+
+    .build-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .build-card:hover .build-img-wrap img { transform: scale(1.05); }
+
+    .build-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(7,8,15,0.85) 100%);
+    }
+    .build-img-color {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: multiply;
+      opacity: 0.3;
+    }
+
+    .build-body {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+    .build-tag {
+      display: inline-block;
+      background: rgba(0,229,255,0.1);
+      color: var(--cyan);
+      border: 1px solid rgba(0,229,255,0.2);
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+    .build-name {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+    .build-specs {
+      color: #64748b;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .build-price {
+      margin-top: 1rem;
+      font-family: 'Orbitron', monospace;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+    .build-price span { font-size: 0.75rem; color: #64748b; font-weight: 400; font-family: 'Inter', sans-serif; margin-left: 4px; }
+
+    /* ── Why Us ── */
+    .why-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+    .why-card {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .why-card:hover {
+      border-color: rgba(0,229,255,0.25);
+      transform: translateY(-4px);
+    }
+    .why-icon {
+      width: 52px; height: 52px;
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+    .why-icon svg { width: 24px; height: 24px; color: var(--cyan); }
+    .why-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+    .why-desc {
+      color: #64748b;
+      font-size: 0.875rem;
+      line-height: 1.7;
+    }
+
+    /* ── Services ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .service-card:hover {
+      border-color: rgba(255,107,53,0.25);
+      transform: translateY(-4px);
+    }
+    .service-num {
+      font-family: 'Orbitron', monospace;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: rgba(0,229,255,0.12);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .service-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 0.5rem;
+    }
+    .service-desc {
+      color: #64748b;
+      font-size: 0.875rem;
+      line-height: 1.7;
+    }
+
+    /* ── CTA Banner ── */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(0,229,255,0.06) 0%, rgba(255,107,53,0.04) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .cta-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+    .cta-title {
+      font-size: clamp(1.75rem, 3vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #f1f5f9;
+      margin-bottom: 1rem;
+    }
+    .cta-sub {
+      color: #64748b;
+      font-size: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── Contact ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3.5rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-icon svg { width: 20px; height: 20px; color: var(--cyan); }
+    .contact-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; }
+    .contact-value { color: #f1f5f9; font-size: 0.95rem; }
+
+    /* Contact form */
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 0.5rem;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: var(--elevated);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      color: #f1f5f9;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: rgba(0,229,255,0.4);
+      box-shadow: 0 0 0 3px rgba(0,229,255,0.08);
+    }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      width: 100%;
+      background: var(--cyan);
+      color: var(--bg);
+      border: none;
+      border-radius: 6px;
+      padding: 0.875rem;
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: 'Orbitron', monospace;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover {
+      background: #33ecff;
+      box-shadow: 0 0 24px rgba(0,229,255,0.35);
+      transform: translateY(-1px);
+    }
+    .form-submit:active { transform: translateY(0); }
+    .form-submit:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3rem 2rem 2rem;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-brand-desc {
+      color: #64748b;
+      font-size: 0.875rem;
+      line-height: 1.7;
+      margin-top: 1rem;
+      max-width: 320px;
+    }
+    .footer-col-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 1.25rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-links a {
+      color: #64748b;
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s ease;
+    }
+    .footer-links a:hover { color: var(--cyan); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.5rem;
+    }
+    .footer-copy { color: #374151; font-size: 0.8rem; }
+    .footer-socials { display: flex; gap: 1rem; }
+    .social-btn {
+      width: 36px; height: 36px;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+      cursor: pointer;
+    }
+    .social-btn:hover {
+      border-color: rgba(0,229,255,0.3);
+      transform: translateY(-2px);
+    }
+    .social-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .social-btn svg { width: 16px; height: 16px; color: #64748b; }
+    .social-btn:hover svg { color: var(--cyan); }
+
+    /* ── Divider line ── */
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      border-radius: 2px;
+      margin: 1rem 0 0;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-image-wrap { max-width: 600px; margin: 0 auto; }
+      .builds-grid { grid-template-columns: 1fr 1fr; }
+      .build-card.featured { grid-column: span 2; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .builds-grid { grid-template-columns: 1fr; }
+      .build-card.featured { grid-column: span 1; }
+      .build-card.featured .build-img-wrap { height: 260px; }
+      .why-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+  <nav>
+    <div class="nav-inner">
+      <!-- LOGO -->
+      <a href="#" aria-label="PaulParks PC Home" style="display:flex;align-items:center;gap:0.75rem;text-decoration:none;">
+        <!-- Circuit IC Chip Logo -->
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="navChipFill" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#ff6b35" stop-opacity="0.08"/>
+            </linearGradient>
+          </defs>
+          <!-- PCB board - chamfered octagon -->
+          <polygon points="10,0 54,0 64,10 64,54 54,64 10,64 0,54 0,10" fill="#090b16"/>
+          <polygon points="10,0 54,0 64,10 64,54 54,64 10,64 0,54 0,10" fill="url(#navChipFill)"/>
+          <polygon points="10,0 54,0 64,10 64,54 54,64 10,64 0,54 0,10" fill="none" stroke="#00e5ff" stroke-width="0.8" opacity="0.22"/>
+          <!-- === CIRCUIT TRACES === -->
+          <!-- Left: 3 horizontal traces to chip (chip left edge x=16) -->
+          <line x1="0" y1="22" x2="16" y2="22" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+          <line x1="0" y1="30" x2="8" y2="30" stroke="#00e5ff" stroke-width="1.3" opacity="0.4"/>
+          <line x1="8" y1="22" x2="8" y2="30" stroke="#00e5ff" stroke-width="1.3" opacity="0.3"/>
+          <line x1="0" y1="38" x2="16" y2="38" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+          <!-- Right: 3 horizontal traces from chip (chip right edge x=48) -->
+          <line x1="48" y1="22" x2="64" y2="22" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+          <line x1="56" y1="22" x2="56" y2="30" stroke="#00e5ff" stroke-width="1.3" opacity="0.3"/>
+          <line x1="56" y1="30" x2="64" y2="30" stroke="#00e5ff" stroke-width="1.3" opacity="0.4"/>
+          <line x1="48" y1="38" x2="64" y2="38" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+          <!-- Top: 3 vertical traces to chip (chip top edge y=16) -->
+          <line x1="22" y1="0" x2="22" y2="16" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+          <line x1="30" y1="0" x2="30" y2="8" stroke="#00e5ff" stroke-width="1.3" opacity="0.4"/>
+          <line x1="30" y1="8" x2="38" y2="8" stroke="#00e5ff" stroke-width="1.3" opacity="0.3"/>
+          <line x1="38" y1="0" x2="38" y2="16" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+          <!-- Bottom: 3 vertical traces from chip (chip bottom edge y=48) -->
+          <line x1="22" y1="48" x2="22" y2="64" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+          <line x1="30" y1="56" x2="30" y2="64" stroke="#00e5ff" stroke-width="1.3" opacity="0.4"/>
+          <line x1="30" y1="56" x2="38" y2="56" stroke="#00e5ff" stroke-width="1.3" opacity="0.3"/>
+          <line x1="38" y1="48" x2="38" y2="64" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+          <!-- Via pads at board edges (large) -->
+          <circle cx="3" cy="22" r="2.2" fill="#00e5ff" opacity="0.75"/>
+          <circle cx="3" cy="38" r="2.2" fill="#00e5ff" opacity="0.75"/>
+          <circle cx="61" cy="22" r="2.2" fill="#00e5ff" opacity="0.75"/>
+          <circle cx="61" cy="38" r="2.2" fill="#00e5ff" opacity="0.75"/>
+          <circle cx="22" cy="3" r="2.2" fill="#00e5ff" opacity="0.75"/>
+          <circle cx="38" cy="3" r="2.2" fill="#00e5ff" opacity="0.75"/>
+          <circle cx="22" cy="61" r="2.2" fill="#00e5ff" opacity="0.75"/>
+          <circle cx="38" cy="61" r="2.2" fill="#00e5ff" opacity="0.75"/>
+          <!-- Via junction dots at trace bends -->
+          <circle cx="8" cy="22" r="1.5" fill="#00e5ff" opacity="0.45"/>
+          <circle cx="8" cy="30" r="1.5" fill="#00e5ff" opacity="0.45"/>
+          <circle cx="56" cy="22" r="1.5" fill="#00e5ff" opacity="0.45"/>
+          <circle cx="56" cy="30" r="1.5" fill="#00e5ff" opacity="0.45"/>
+          <circle cx="30" cy="8" r="1.5" fill="#00e5ff" opacity="0.45"/>
+          <circle cx="38" cy="8" r="1.5" fill="#00e5ff" opacity="0.45"/>
+          <circle cx="30" cy="56" r="1.5" fill="#00e5ff" opacity="0.45"/>
+          <circle cx="38" cy="56" r="1.5" fill="#00e5ff" opacity="0.45"/>
+          <!-- === IC CHIP BODY === -->
+          <rect x="16" y="16" width="32" height="32" rx="2.5" fill="#08091a" stroke="#00e5ff" stroke-width="1.6"/>
+          <rect x="19" y="19" width="26" height="26" rx="1.5" fill="#00e5ff" opacity="0.035"/>
+          <!-- IC pin stubs – Left -->
+          <line x1="16" y1="22" x2="11" y2="22" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+          <line x1="16" y1="30" x2="11" y2="30" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+          <line x1="16" y1="38" x2="11" y2="38" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+          <!-- IC pin stubs – Right -->
+          <line x1="48" y1="22" x2="53" y2="22" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+          <line x1="48" y1="30" x2="53" y2="30" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+          <line x1="48" y1="38" x2="53" y2="38" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+          <!-- IC pin stubs – Top -->
+          <line x1="22" y1="16" x2="22" y2="11" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+          <line x1="30" y1="16" x2="30" y2="11" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+          <line x1="38" y1="16" x2="38" y2="11" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+          <!-- IC pin stubs – Bottom -->
+          <line x1="22" y1="48" x2="22" y2="53" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+          <line x1="30" y1="48" x2="30" y2="53" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+          <line x1="38" y1="48" x2="38" y2="53" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+          <!-- IC index notch (top-left dot) -->
+          <circle cx="19.5" cy="19.5" r="1.8" fill="none" stroke="#00e5ff" stroke-width="0.9" opacity="0.55"/>
+          <!-- PP centered -->
+          <text x="32" y="37" font-family="Orbitron,monospace" font-size="13" font-weight="900" fill="#00e5ff" text-anchor="middle" letter-spacing="-0.5">PP</text>
+        </svg>
+        <div>
+          <div style="font-family:'Orbitron',monospace;font-size:1.35rem;font-weight:900;color:#f1f5f9;letter-spacing:0.03em;line-height:1.1;">PAULPARKS PC</div>
+          <div style="font-family:'Orbitron',monospace;font-size:0.6rem;font-weight:600;color:#00e5ff;letter-spacing:0.2em;text-transform:uppercase;margin-top:3px;">Gaming Builds · Philippines</div>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#builds">Builds</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="nav-cta">Get a Quote</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+  <section class="hero hero-glow">
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge">Now Building RTX 5060 Rigs</div>
+        <h1>
+          Power.<br/>
+          <span class="accent">Performance.</span><br/>
+          Precision.
+        </h1>
+        <p>
+          Custom-built gaming PCs crafted to your exact specs. From entry-level rigs to extreme enthusiast builds — every machine is assembled with care, tested to perfection.
+        </p>
+        <div class="hero-actions">
+          <a href="#builds" class="btn-primary">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+            View Builds
+          </a>
+          <a href="#contact" class="btn-outline">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            Free Consultation
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-image-wrap">
+        <img src="Pictures/CPU 4.jpg" alt="Red RGB Gaming PC Build" />
+        <div class="hero-image-overlay"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ STATS ═══════════════════════════════ -->
+  <div class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat">
+        <div class="stat-number">200+</div>
+        <div class="stat-label">Builds Delivered</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">5★</div>
+        <div class="stat-label">Customer Rating</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">24h</div>
+        <div class="stat-label">Avg. Build Time</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">1YR</div>
+        <div class="stat-label">Build Warranty</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ FEATURED BUILDS ═══════════════════════════════ -->
+  <section id="builds">
+    <div class="section-inner">
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">Featured Builds</h2>
+      <p class="section-sub">Every PC we build is a showcase of hardware excellence. Browse our latest custom rigs — each one tuned, tested, and ready to dominate.</p>
+      <div class="divider"></div>
+
+      <div class="builds-grid">
+        <!-- Card 1 — featured large -->
+        <a href="#contact" class="build-card featured">
+          <div class="build-img-wrap">
+            <img src="Pictures/CPU 1.jpg" alt="RTX 5060 Black Build" />
+            <div class="build-img-overlay"></div>
+            <div class="build-img-color" style="background:#001a20;"></div>
+          </div>
+          <div class="build-body">
+            <span class="build-tag">Flagship</span>
+            <div class="build-name">DarkFlux Pro — RTX 5060</div>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="#contact" class="build-card">
+          <div class="build-img-wrap">
+            <img src="Pictures/CPU 2.jpg" alt="White Blue RGB Build" />
+            <div class="build-img-overlay"></div>
+            <div class="build-img-color" style="background:#00004d;"></div>
+          </div>
+          <div class="build-body">
+            <span class="build-tag">Popular</span>
+            <div class="build-name">IceStorm Blue</div>
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="#contact" class="build-card">
+          <div class="build-img-wrap">
+            <img src="Pictures/CPU 3.jpg" alt="Rainbow ARGB White Build" />
+            <div class="build-img-overlay"></div>
+            <div class="build-img-color" style="background:#1a001a;"></div>
+          </div>
+          <div class="build-body">
+            <span class="build-tag">ARGB</span>
+            <div class="build-name">SpectraWave RGB</div>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="#contact" class="build-card">
+          <div class="build-img-wrap">
+            <img src="Pictures/CPU 4.jpg" alt="Red RGB Black Build" />
+            <div class="build-img-overlay"></div>
+            <div class="build-img-color" style="background:#1a0000;"></div>
+          </div>
+          <div class="build-body">
+            <span class="build-tag">Beast Mode</span>
+            <div class="build-name">RedLine Titan</div>
+          </div>
+        </a>
+
+        <!-- Card 5 -->
+        <a href="#contact" class="build-card">
+          <div class="build-img-wrap">
+            <img src="Pictures/CPU 5.jpg" alt="Orange Green Build" />
+            <div class="build-img-overlay"></div>
+            <div class="build-img-color" style="background:#1a0d00;"></div>
+          </div>
+          <div class="build-body">
+            <span class="build-tag">Balanced</span>
+            <div class="build-name">AmberCore X</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ WHY US ═══════════════════════════════ -->
+  <section id="why-us" class="why-section">
+    <div class="section-inner">
+      <div class="section-label">Why PaulParks PC</div>
+      <h2 class="section-title">Built Different</h2>
+      <p class="section-sub">We don't just assemble parts. We engineer experiences — from component selection to stress testing to delivery.</p>
+      <div class="divider"></div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+          </div>
+          <div class="why-title">Custom-Spec Builds</div>
+          <div class="why-desc">Tell us your budget and goals. We source the best components for your exact needs — no bloat, no upsell.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+          </div>
+          <div class="why-title">Tested & Guaranteed</div>
+          <div class="why-desc">Every build runs through 24-hour stress tests. Benchmarked and verified before it ships to your hands.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div class="why-title">Fast Turnaround</div>
+          <div class="why-desc">Most builds are ready within 24–48 hours of parts confirmation. We don't keep you waiting.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <div class="why-title">1-Year Build Warranty</div>
+          <div class="why-desc">We stand behind every screw we tighten. Labor warranty covers any assembly-related issues, no questions asked.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div class="why-title">Expert Consultation</div>
+          <div class="why-desc">Not sure what to get? Our team walks you through every option with zero pressure and honest advice.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">
+            <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div class="why-title">Local & Trusted</div>
+          <div class="why-desc">We're your neighbors. Walk-in consultations welcome, local delivery available, real support from real people.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ SERVICES ═══════════════════════════════ -->
+  <section id="services">
+    <div class="section-inner">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-sub">From fresh builds to upgrades and repairs — PaulParks PC has you covered at every stage of your setup.</p>
+      <div class="divider"></div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-num">01</div>
+          <div>
+            <div class="service-title">Custom PC Builds</div>
+            <div class="service-desc">Start from scratch. Pick your parts, pick your aesthetic, pick your performance tier. We handle every connector, cable, and BIOS setting.</div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">02</div>
+          <div>
+            <div class="service-title">PC Upgrades</div>
+            <div class="service-desc">GPU swap, RAM upgrade, NVMe install — breathe new life into your existing system without buying a whole new rig.</div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">03</div>
+          <div>
+            <div class="service-title">Diagnostics & Repair</div>
+            <div class="service-desc">PC not booting? Crashing mid-game? We diagnose hardware and software faults quickly and get you back online fast.</div>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-num">04</div>
+          <div>
+            <div class="service-title">Cable Management & RGB Setup</div>
+            <div class="service-desc">Clean builds look clean. We do full cable management, RGB synchronization, and fan curve optimization for peak aesthetics and airflow.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CTA BANNER ═══════════════════════════════ -->
+  <div class="cta-section">
+    <div class="cta-inner">
+      <h2 class="cta-title font-display">Ready to Build Your <span style="color:var(--cyan);">Dream Rig?</span></h2>
+      <p class="cta-sub">Let's talk specs. Message us and we'll get back to you within the hour.</p>
+      <div class="cta-actions">
+        <a href="#contact" class="btn-primary">Start Your Build</a>
+        <a href="#builds" class="btn-outline">Browse Builds First</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ CONTACT ═══════════════════════════════ -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Build Together</h2>
+      <p class="section-sub">Send us your wishlist, budget, or just say hello. We respond fast.</p>
+      <div class="divider"></div>
+
+      <div class="contact-grid">
+        <div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Location</div>
+              <div class="contact-value">Philippines · Available for local pickup & delivery</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Email</div>
+              <div class="contact-value">paullegaspi0101@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Phone / Messenger</div>
+              <div class="contact-value">Available via Facebook & Messenger</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <div class="contact-label">Response Time</div>
+              <div class="contact-value">Usually within 1 hour · Mon–Sat 9AM–8PM</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <div style="font-family:'Orbitron',monospace;font-size:1rem;font-weight:700;color:#f1f5f9;margin-bottom:1.5rem;">Send a Message</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="fname">First Name</label>
+              <input class="form-input" id="fname" type="text" placeholder="Juan" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lname">Last Name</label>
+              <input class="form-input" id="lname" type="text" placeholder="Dela Cruz" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-input" id="email" type="email" placeholder="your@email.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="budget">Budget Range</label>
+            <input class="form-input" id="budget" type="text" placeholder="e.g. ₱25,000 – ₱40,000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="msg">Message / Specs</label>
+            <textarea class="form-textarea" id="msg" placeholder="Tell us what you need — gaming, streaming, work, or all of the above…"></textarea>
+          </div>
+          <button class="form-submit" type="button">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <!-- Footer logo -->
+          <a href="#" style="display:inline-flex;align-items:center;gap:0.75rem;text-decoration:none;">
+            <!-- Circuit IC Chip Logo (footer) -->
+            <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="ftChipFill" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.18"/>
+                  <stop offset="100%" stop-color="#ff6b35" stop-opacity="0.08"/>
+                </linearGradient>
+              </defs>
+              <polygon points="10,0 54,0 64,10 64,54 54,64 10,64 0,54 0,10" fill="#090b16"/>
+              <polygon points="10,0 54,0 64,10 64,54 54,64 10,64 0,54 0,10" fill="url(#ftChipFill)"/>
+              <polygon points="10,0 54,0 64,10 64,54 54,64 10,64 0,54 0,10" fill="none" stroke="#00e5ff" stroke-width="0.8" opacity="0.22"/>
+              <line x1="0" y1="22" x2="16" y2="22" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+              <line x1="0" y1="30" x2="8" y2="30" stroke="#00e5ff" stroke-width="1.3" opacity="0.4"/>
+              <line x1="8" y1="22" x2="8" y2="30" stroke="#00e5ff" stroke-width="1.3" opacity="0.3"/>
+              <line x1="0" y1="38" x2="16" y2="38" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+              <line x1="48" y1="22" x2="64" y2="22" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+              <line x1="56" y1="22" x2="56" y2="30" stroke="#00e5ff" stroke-width="1.3" opacity="0.3"/>
+              <line x1="56" y1="30" x2="64" y2="30" stroke="#00e5ff" stroke-width="1.3" opacity="0.4"/>
+              <line x1="48" y1="38" x2="64" y2="38" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+              <line x1="22" y1="0" x2="22" y2="16" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+              <line x1="30" y1="0" x2="30" y2="8" stroke="#00e5ff" stroke-width="1.3" opacity="0.4"/>
+              <line x1="30" y1="8" x2="38" y2="8" stroke="#00e5ff" stroke-width="1.3" opacity="0.3"/>
+              <line x1="38" y1="0" x2="38" y2="16" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+              <line x1="22" y1="48" x2="22" y2="64" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+              <line x1="30" y1="56" x2="30" y2="64" stroke="#00e5ff" stroke-width="1.3" opacity="0.4"/>
+              <line x1="30" y1="56" x2="38" y2="56" stroke="#00e5ff" stroke-width="1.3" opacity="0.3"/>
+              <line x1="38" y1="48" x2="38" y2="64" stroke="#00e5ff" stroke-width="1.3" opacity="0.55"/>
+              <circle cx="3" cy="22" r="2.2" fill="#00e5ff" opacity="0.75"/>
+              <circle cx="3" cy="38" r="2.2" fill="#00e5ff" opacity="0.75"/>
+              <circle cx="61" cy="22" r="2.2" fill="#00e5ff" opacity="0.75"/>
+              <circle cx="61" cy="38" r="2.2" fill="#00e5ff" opacity="0.75"/>
+              <circle cx="22" cy="3" r="2.2" fill="#00e5ff" opacity="0.75"/>
+              <circle cx="38" cy="3" r="2.2" fill="#00e5ff" opacity="0.75"/>
+              <circle cx="22" cy="61" r="2.2" fill="#00e5ff" opacity="0.75"/>
+              <circle cx="38" cy="61" r="2.2" fill="#00e5ff" opacity="0.75"/>
+              <circle cx="8" cy="22" r="1.5" fill="#00e5ff" opacity="0.45"/>
+              <circle cx="8" cy="30" r="1.5" fill="#00e5ff" opacity="0.45"/>
+              <circle cx="56" cy="22" r="1.5" fill="#00e5ff" opacity="0.45"/>
+              <circle cx="56" cy="30" r="1.5" fill="#00e5ff" opacity="0.45"/>
+              <circle cx="30" cy="8" r="1.5" fill="#00e5ff" opacity="0.45"/>
+              <circle cx="38" cy="8" r="1.5" fill="#00e5ff" opacity="0.45"/>
+              <circle cx="30" cy="56" r="1.5" fill="#00e5ff" opacity="0.45"/>
+              <circle cx="38" cy="56" r="1.5" fill="#00e5ff" opacity="0.45"/>
+              <rect x="16" y="16" width="32" height="32" rx="2.5" fill="#08091a" stroke="#00e5ff" stroke-width="1.6"/>
+              <rect x="19" y="19" width="26" height="26" rx="1.5" fill="#00e5ff" opacity="0.035"/>
+              <line x1="16" y1="22" x2="11" y2="22" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+              <line x1="16" y1="30" x2="11" y2="30" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+              <line x1="16" y1="38" x2="11" y2="38" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+              <line x1="48" y1="22" x2="53" y2="22" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+              <line x1="48" y1="30" x2="53" y2="30" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+              <line x1="48" y1="38" x2="53" y2="38" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+              <line x1="22" y1="16" x2="22" y2="11" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+              <line x1="30" y1="16" x2="30" y2="11" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+              <line x1="38" y1="16" x2="38" y2="11" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+              <line x1="22" y1="48" x2="22" y2="53" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+              <line x1="30" y1="48" x2="30" y2="53" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+              <line x1="38" y1="48" x2="38" y2="53" stroke="#00e5ff" stroke-width="1.4" opacity="0.8"/>
+              <circle cx="19.5" cy="19.5" r="1.8" fill="none" stroke="#00e5ff" stroke-width="0.9" opacity="0.55"/>
+              <text x="32" y="37" font-family="Orbitron,monospace" font-size="13" font-weight="900" fill="#00e5ff" text-anchor="middle" letter-spacing="-0.5">PP</text>
+            </svg>
+            <div>
+              <div style="font-family:'Orbitron',monospace;font-size:1.15rem;font-weight:900;color:#f1f5f9;letter-spacing:0.03em;">PAULPARKS PC</div>
+              <div style="font-size:0.62rem;color:#00e5ff;letter-spacing:0.18em;text-transform:uppercase;font-weight:600;margin-top:3px;">Gaming Builds · Philippines</div>
+            </div>
+          </a>
+          <p class="footer-brand-desc">We build custom gaming PCs that perform as good as they look. Trusted by gamers, streamers, and creators across the Philippines.</p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="#builds">Featured Builds</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#why-us">Why PaulParks PC</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Build Types</div>
+          <ul class="footer-links">
+            <li><a href="#contact">Entry-Level Gaming</a></li>
+            <li><a href="#contact">Mid-Range Builds</a></li>
+            <li><a href="#contact">High-End / Flagship</a></li>
+            <li><a href="#contact">Streaming & Content</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 PaulParks PC. All rights reserved. Built with passion in the Philippines.</div>
+        <div class="footer-socials">
+          <!-- Facebook -->
+          <button class="social-btn" aria-label="Facebook" tabindex="0">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </button>
+          <!-- Messenger -->
+          <button class="social-btn" aria-label="Messenger" tabindex="0">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.865 1.3 5.43 3.35 7.17v3.071l3.03-1.67c.81.225 1.67.345 2.62.345 5.523 0 10-4.145 10-9.259C22 6.145 17.523 2 12 2zm1.016 12.465l-2.576-2.658-4.884 2.811 5.396-5.75 2.64 2.657 4.82-2.81-5.396 5.75z"/></svg>
+          </button>
+          <!-- TikTok -->
+          <button class="social-btn" aria-label="TikTok" tabindex="0">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.28 6.28 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V8.69a8.2 8.2 0 004.82 1.56V6.79a4.86 4.86 0 01-1.06-.1z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
